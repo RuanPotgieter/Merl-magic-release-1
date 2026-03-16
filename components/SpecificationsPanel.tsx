@@ -12,11 +12,11 @@ interface SpecificationsPanelProps {
 }
 
 const NumberInput: React.FC<{ value: number | ''; onChange: (v: number | '') => void, label: string }> = ({ value, onChange, label }) => (
-  <div className="flex flex-col gap-1.5">
-    <label className="text-[10px] text-[var(--text-secondary)] font-semibold uppercase tracking-wider">{label}</label>
+  <div className="flex flex-col gap-1.5 min-w-0">
+    <label className="text-[10px] text-[var(--text-secondary)] font-semibold uppercase tracking-wider truncate" title={label}>{label}</label>
     <input
       type="number"
-      className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-white font-mono text-[13px] px-3 py-2 w-full outline-none focus:border-[var(--accent)] focus:bg-[var(--bg-panel)] transition-all rounded-md"
+      className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-white font-mono text-[13px] px-3 py-2 w-full min-w-0 outline-none focus:border-[var(--accent)] focus:bg-[var(--bg-panel)] transition-all rounded-md"
       value={value}
       step="0.1"
       onChange={(e) => {
@@ -28,10 +28,10 @@ const NumberInput: React.FC<{ value: number | ''; onChange: (v: number | '') => 
 );
 
 const SelectInput: React.FC<{ value: string; onChange: (v: string) => void, label: string, options: {value: string, label: string}[] }> = ({ value, onChange, label, options }) => (
-  <div className="flex flex-col gap-1.5">
-    <label className="text-[10px] text-[var(--text-secondary)] font-semibold uppercase tracking-wider">{label}</label>
+  <div className="flex flex-col gap-1.5 min-w-0">
+    <label className="text-[10px] text-[var(--text-secondary)] font-semibold uppercase tracking-wider truncate" title={label}>{label}</label>
     <select
-      className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-white font-mono text-[13px] px-3 py-2 w-full outline-none focus:border-[var(--accent)] focus:bg-[var(--bg-panel)] transition-all rounded-md appearance-none"
+      className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-white font-mono text-[13px] px-3 py-2 w-full min-w-0 outline-none focus:border-[var(--accent)] focus:bg-[var(--bg-panel)] transition-all rounded-md appearance-none"
       value={value}
       onChange={(e) => onChange(e.target.value)}
     >
@@ -129,10 +129,10 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-8 py-16 flex flex-col gap-12">
-      <div className="flex justify-between items-end">
+    <div className="max-w-6xl mx-auto px-4 md:px-8 py-8 md:py-16 flex flex-col gap-8 md:gap-12">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-0">
         <div>
-          <h2 className="text-4xl font-display font-black text-white uppercase tracking-tight mb-3">Specifications</h2>
+          <h2 className="text-3xl md:text-4xl font-display font-black text-white uppercase tracking-tight mb-3">Specifications</h2>
           <div className="hud-line mb-4"></div>
           <p className="text-[var(--text-secondary)] text-sm max-w-lg leading-relaxed font-mono italic">
             Configure your decks and access ramps. Add multiple decks with independent origins, orientations, and terrain elevations.
@@ -140,7 +140,7 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
         </div>
         <button 
           onClick={onComplete}
-          className="px-8 py-3.5 bg-[var(--accent)] text-black font-semibold uppercase tracking-wider text-sm rounded-md hover:bg-white transition-colors"
+          className="w-full md:w-auto px-8 py-3.5 bg-[var(--accent)] text-black font-semibold uppercase tracking-wider text-sm rounded-md hover:bg-white transition-colors"
         >
           Generate 3D Model
         </button>
@@ -156,10 +156,10 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
               )}
             </div>
             
-            <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
               <div className="col-span-1 md:col-span-2 lg:col-span-4">
                 <h4 className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider mb-4 border-b border-[var(--border-subtle)] pb-2">Dimensions & Position</h4>
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                   <NumberInput label="Width (m)" value={deck.width} onChange={v => updateDeck(deck.id, { width: v })} />
                   <NumberInput label="Depth (m)" value={deck.depth} onChange={v => updateDeck(deck.id, { depth: v })} />
                   <NumberInput label="Origin X (m)" value={deck.originX} onChange={v => updateDeck(deck.id, { originX: v })} />
@@ -170,7 +170,7 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
 
               <div className="col-span-1 md:col-span-2 lg:col-span-4">
                 <h4 className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider mb-4 border-b border-[var(--border-subtle)] pb-2">Elevations & Terrain</h4>
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                   <NumberInput label="Datum Height (m)" value={deck.terrain.deckHeight} onChange={v => updateTerrain(deck.id, { deckHeight: v })} />
                   <NumberInput label="Origin Ground Offset" value={deck.terrain.groundOffsets.origin} onChange={v => updateGroundOffsets(deck.id, { origin: v })} />
                   <NumberInput label="Width End Ground Offset" value={deck.terrain.groundOffsets.widthEnd} onChange={v => updateGroundOffsets(deck.id, { widthEnd: v })} />
@@ -189,7 +189,7 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
                   {landingPads.filter(p => p.deckId === deck.id).map((pad, j) => (
                     <div key={pad.id} className="bg-[var(--bg-base)] border border-[var(--border-subtle)] rounded-lg p-4 relative">
                       <button onClick={() => removeLandingPad(pad.id)} className="absolute top-3 right-4 text-[#EF4444] hover:text-[#FCA5A5] font-bold transition-colors">✕</button>
-                      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                         <div className="flex flex-col gap-1">
                           <SelectInput 
                             label="Side" 
@@ -250,7 +250,7 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
                   {ramps.filter(r => r.deckId === deck.id).map((ramp, j) => (
                     <div key={ramp.id} className="bg-[var(--bg-base)] border border-[var(--border-subtle)] rounded-lg p-4 relative">
                       <button onClick={() => removeRamp(ramp.id)} className="absolute top-3 right-4 text-[#EF4444] hover:text-[#FCA5A5] font-bold transition-colors">✕</button>
-                      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                         <div className="flex flex-col gap-1">
                           <SelectInput 
                             label="Attach To" 
@@ -324,24 +324,30 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
                               </div>
                               
                               {seg.type === 'slope' ? (
-                                <NumberInput label="Length (m)" value={seg.length} onChange={v => {
-                                  const newSegs = [...ramp.segments];
-                                  newSegs[sIdx] = { ...seg, length: v };
-                                  updateRamp(ramp.id, { segments: newSegs });
-                                }} />
-                              ) : (
-                                <>
+                                <div className="flex-1 min-w-[120px]">
                                   <NumberInput label="Length (m)" value={seg.length} onChange={v => {
                                     const newSegs = [...ramp.segments];
                                     newSegs[sIdx] = { ...seg, length: v };
                                     updateRamp(ramp.id, { segments: newSegs });
                                   }} />
-                                  <NumberInput label="Width (m)" value={seg.width ?? ''} onChange={v => {
-                                    const newSegs = [...ramp.segments];
-                                    newSegs[sIdx] = { ...seg, width: v };
-                                    updateRamp(ramp.id, { segments: newSegs });
-                                  }} />
-                                  <div className="flex flex-col gap-1">
+                                </div>
+                              ) : (
+                                <>
+                                  <div className="flex-1 min-w-[120px]">
+                                    <NumberInput label="Length (m)" value={seg.length} onChange={v => {
+                                      const newSegs = [...ramp.segments];
+                                      newSegs[sIdx] = { ...seg, length: v };
+                                      updateRamp(ramp.id, { segments: newSegs });
+                                    }} />
+                                  </div>
+                                  <div className="flex-1 min-w-[120px]">
+                                    <NumberInput label="Width (m)" value={seg.width ?? ''} onChange={v => {
+                                      const newSegs = [...ramp.segments];
+                                      newSegs[sIdx] = { ...seg, width: v };
+                                      updateRamp(ramp.id, { segments: newSegs });
+                                    }} />
+                                  </div>
+                                  <div className="flex flex-col gap-1 flex-1 min-w-[150px]">
                                     <SelectInput 
                                       label="Turn Direction" 
                                       value={seg.turn || 'straight'} 
@@ -366,7 +372,7 @@ export const SpecificationsPanel: React.FC<SpecificationsPanelProps> = ({
                                 const newSegs = [...ramp.segments];
                                 newSegs.splice(sIdx, 1);
                                 updateRamp(ramp.id, { segments: newSegs });
-                              }} className="text-[#EF4444] hover:text-[#FCA5A5] text-[10px] font-bold uppercase tracking-wider transition-colors mb-2 ml-auto">Remove</button>
+                              }} className="text-[#EF4444] hover:text-[#FCA5A5] text-[10px] font-bold uppercase tracking-wider transition-colors mb-2 ml-auto mt-2 sm:mt-0">Remove</button>
                             </div>
                           ))}
                           {(!ramp.segments || ramp.segments.length === 0) && (

@@ -615,18 +615,18 @@ export const DeckVisualizer3D = React.memo(({ data, layers, onSelect, selectionI
 
   return (
     <div className="w-full h-full bg-[#080808] overflow-hidden relative">
-      <div className="absolute top-4 right-4 z-10 flex flex-col gap-2 bg-black/50 p-2 rounded-lg backdrop-blur-sm border border-white/10">
-        <div className="text-xs text-white/50 uppercase tracking-wider font-semibold mb-1 text-center">Views</div>
-        <div className="grid grid-cols-2 gap-2">
-          <button onClick={() => setView('iso')} className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs rounded transition-colors col-span-2">Isometric</button>
-          <button onClick={() => setView('top')} className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs rounded transition-colors">Top</button>
-          <button onClick={() => setView('bottom')} className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs rounded transition-colors">Bottom</button>
-          <button onClick={() => setView('left')} className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs rounded transition-colors">Left</button>
-          <button onClick={() => setView('right')} className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs rounded transition-colors">Right</button>
-          <button onClick={() => setView('front')} className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs rounded transition-colors">Front</button>
-          <button onClick={() => setView('back')} className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs rounded transition-colors">Back</button>
+      <div className="absolute top-2 right-2 md:top-4 md:right-4 z-10 flex flex-col gap-1 md:gap-2 bg-black/50 p-1.5 md:p-2 rounded-lg backdrop-blur-sm border border-white/10 scale-75 md:scale-100 origin-top-right">
+        <div className="text-[10px] md:text-xs text-white/50 uppercase tracking-wider font-semibold mb-1 text-center">Views</div>
+        <div className="grid grid-cols-2 gap-1 md:gap-2">
+          <button onClick={() => setView('iso')} className="px-2 py-1 md:px-3 md:py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] md:text-xs rounded transition-colors col-span-2">Isometric</button>
+          <button onClick={() => setView('top')} className="px-2 py-1 md:px-3 md:py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] md:text-xs rounded transition-colors">Top</button>
+          <button onClick={() => setView('bottom')} className="px-2 py-1 md:px-3 md:py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] md:text-xs rounded transition-colors">Bottom</button>
+          <button onClick={() => setView('left')} className="px-2 py-1 md:px-3 md:py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] md:text-xs rounded transition-colors">Left</button>
+          <button onClick={() => setView('right')} className="px-2 py-1 md:px-3 md:py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] md:text-xs rounded transition-colors">Right</button>
+          <button onClick={() => setView('front')} className="px-2 py-1 md:px-3 md:py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] md:text-xs rounded transition-colors">Front</button>
+          <button onClick={() => setView('back')} className="px-2 py-1 md:px-3 md:py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] md:text-xs rounded transition-colors">Back</button>
         </div>
-        <div className="mt-2 pt-2 border-t border-white/10 text-[9px] text-white/40 font-mono text-center">
+        <div className="mt-1 md:mt-2 pt-1 md:pt-2 border-t border-white/10 text-[8px] md:text-[9px] text-white/40 font-mono text-center">
           WASD: Pan • Q/E: Rotate
         </div>
       </div>

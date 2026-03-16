@@ -71,7 +71,7 @@ export const StatsPanel: React.FC<StatsPanelProps> = ({ data, isValid }) => {
       {/* Dimensions Grid */}
       <div className="flex flex-col gap-2">
          <h4 className="text-[9px] md:text-[10px] font-bold text-neutral-500 uppercase tracking-widest px-1">Deck Size</h4>
-         <div className="grid grid-cols-2 xs:grid-cols-4 lg:grid-cols-2 gap-2 md:gap-3">
+         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 md:gap-3">
             <StatCard label="Vertical Poles" value={data.calculatedFeetCount} unit="" />
             <StatCard label="Area" value={data.totalArea.toFixed(1)} unit="m²" />
             <StatCard label="Width" value={data.dimensions.width.toFixed(1)} unit="m" />

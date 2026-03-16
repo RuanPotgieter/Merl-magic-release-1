@@ -249,8 +249,8 @@ export const BillOfMaterials: React.FC<BillOfMaterialsProps> = ({ data }) => {
   }));
 
   return (
-    <div className="w-full text-[11px] font-mono bg-[#1a1a1a]">
-       <table className="w-full border-collapse">
+    <div className="w-full overflow-x-auto bg-[#1a1a1a]">
+       <table className="w-full text-[11px] font-mono border-collapse min-w-[500px] md:min-w-[600px]">
           <thead>
              <tr className="border-b border-[#333] text-[#777] uppercase text-left bg-[#222]">
                 <th className="py-2 px-3">Part ID</th>
@@ -265,8 +265,8 @@ export const BillOfMaterials: React.FC<BillOfMaterialsProps> = ({ data }) => {
                    <td className="py-2 px-3 text-cyan-500 font-bold">{row.id}</td>
                    <td className="py-2 px-3 text-[#666] uppercase">{row.category}</td>
                    <td className="py-2 px-3 text-[#ccc] flex items-center gap-2">
-                      {row.color && <div className="w-2 h-2 rounded-full" style={{ backgroundColor: row.color }}></div>}
-                      {row.desc}
+                      {row.color && <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: row.color }}></div>}
+                      <span className="truncate">{row.desc}</span>
                    </td>
                    <td className="py-2 px-3 text-right text-white font-black">{row.qty}</td>
                 </tr>
