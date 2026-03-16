@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Outfit", sans-serif;
+}
+
+:root {
+  --bg-base: #050505;
+  --bg-surface: #111111;
+  --bg-panel: #1A1A1A;
+  --border-subtle: #2A2A2A;
+  --border-focus: #00D2FF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #888888;
+  --accent: #00D2FF;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.hud-line {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  width: 100%;
+  opacity: 0.5;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Data Grid */
+.data-row {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.data-row:hover {
+  background: var(--bg-panel);
+}
