@@ -886,7 +886,7 @@ const calculateSingleDeck = (
     const key = `${x.toFixed(3)},${y.toFixed(3)}`;
     const f = feetMap.get(key);
     if (!f || !f.assembly) return isTop ? terrain.deckHeight - 0.1 : 0.5;
-    return isTop ? f.assembly.totalHeight - 0.1 : f.groundHeight + 0.2;
+    return isTop ? f.groundHeight + SOLE_BOARD_THICKNESS + f.assembly.totalHeight - 0.1 : f.groundHeight + 0.2;
   };
 
   const addBracesForFace = (faceId: string, x1: number, y1: number, x2: number, y2: number, startTop: boolean, endTop: boolean, color: string = "#ffe600") => {
@@ -917,7 +917,7 @@ const calculateSingleDeck = (
         color
       });
       
-      if (maxTopZ > 3) {
+      if (maxTopZ - minBaseZ > 3) {
         let z1_2 = Math.min(z1 + 0.5, topZ1);
         let z2_2 = Math.min(z2 + 0.5, topZ2);
         braces.push({
