@@ -90,6 +90,15 @@ const MAT_GALVANIZED = new THREE.MeshPhysicalMaterial({
   clearcoatRoughness: 0.4,
 });
 
+const MAT_COLORED_GALVANIZED = new THREE.MeshPhysicalMaterial({
+  color: "#ffffff",
+  metalness: 0.95,
+  roughness: 0.2,
+  envMapIntensity: 1.0,
+  clearcoat: 0.1,
+  clearcoatRoughness: 0.4,
+});
+
 const MAT_BASE_JACK = new THREE.MeshPhysicalMaterial({
   color: "#333333",
   metalness: 0.8,
@@ -323,12 +332,12 @@ const InfrastructureGroup: React.FC<{ feet: Foot[]; ledgers: Ledger[]; braces: a
 
   return (
     <group>
-      {assembly.stds.length > 0 && <instancedMesh ref={meshStd} args={[CYL_GEO, MAT_GALVANIZED, assembly.stds.length]} castShadow />}
+      {assembly.stds.length > 0 && <instancedMesh ref={meshStd} args={[CYL_GEO, MAT_COLORED_GALVANIZED, assembly.stds.length]} castShadow />}
       {assembly.jacks.length > 0 && <instancedMesh ref={meshJack} args={[CYL_GEO, MAT_BASE_JACK, assembly.jacks.length]} castShadow />}
       {assembly.pipes.length > 0 && <instancedMesh ref={meshPipe} args={[CYL_GEO, MAT_GALVANIZED, assembly.pipes.length]} castShadow />}
       {assembly.soles.length > 0 && <instancedMesh ref={meshSole} args={[BOX_GEO, MAT_SOLE_BOARD, assembly.soles.length]} receiveShadow />}
-      {assembly.ledgers.length > 0 && <instancedMesh ref={meshLedger} args={[CYL_GEO, MAT_GALVANIZED, assembly.ledgers.length]} castShadow />}
-      {assembly.braces.length > 0 && <instancedMesh ref={meshBrace} args={[CYL_GEO, MAT_GALVANIZED, assembly.braces.length]} castShadow />}
+      {assembly.ledgers.length > 0 && <instancedMesh ref={meshLedger} args={[CYL_GEO, MAT_COLORED_GALVANIZED, assembly.ledgers.length]} castShadow />}
+      {assembly.braces.length > 0 && <instancedMesh ref={meshBrace} args={[CYL_GEO, MAT_COLORED_GALVANIZED, assembly.braces.length]} castShadow />}
     </group>
   );
 };

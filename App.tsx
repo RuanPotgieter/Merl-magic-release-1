@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { calculateDecks } from './utils/deckLogic';
 import { DeckVisualizer3D } from './components/DeckVisualizer3D';
 import { SpecificationsPanel } from './components/SpecificationsPanel';
-import { BillOfMaterials } from './components/BillOfMaterials';
+import { BillOfMaterials, generateBOMCSV } from './components/BillOfMaterials';
 import { StatsPanel } from './components/StatsPanel';
 import { DeckConfig, DeckCalculationResult, RampConfig, LandingPadConfig } from './types';
 
@@ -43,6 +43,20 @@ const App: React.FC = () => {
      if (!type) setSelection(null);
      else setSelection({ type, id: id!, data });
   }, []);
+
+  const handleDownloadCSV = () => {
+    if (!calculationResult) return;
+    const csv = generateBOMCSV(calculationResult);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', 'bill_of_materials.csv');
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <div className="flex flex-col h-screen bg-[var(--bg-base)] overflow-hidden text-[var(--text-primary)] font-sans relative">
@@ -111,7 +125,10 @@ const App: React.FC = () => {
                <div className="bg-[var(--bg-surface)] rounded-xl overflow-hidden border border-[var(--border-subtle)]">
                   <div className="px-8 py-5 border-b border-[var(--border-subtle)] flex justify-between items-center bg-[var(--bg-panel)]">
                      <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Parts List</h3>
-                     <button onClick={() => window.print()} className="px-5 py-2 bg-[var(--bg-base)] border border-[var(--border-subtle)] text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[var(--accent)] hover:text-black hover:border-[var(--accent)] transition-all rounded-md">Download CSV / PDF</button>
+                     <div className="flex gap-3">
+                        <button onClick={handleDownloadCSV} className="px-5 py-2 bg-[var(--bg-base)] border border-[var(--border-subtle)] text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[var(--accent)] hover:text-black hover:border-[var(--accent)] transition-all rounded-md">Download CSV</button>
+                        <button onClick={() => window.print()} className="px-5 py-2 bg-[var(--bg-base)] border border-[var(--border-subtle)] text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[var(--accent)] hover:text-black hover:border-[var(--accent)] transition-all rounded-md">Print PDF</button>
+                     </div>
                   </div>
                   <BillOfMaterials data={calculationResult} />
                </div>

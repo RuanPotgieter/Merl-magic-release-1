@@ -23,15 +23,15 @@ export const STANDARD_DESCRIPTIONS: Record<number, string> = {
 
 export const COMPONENT_COLORS = {
   STANDARDS: {
-    3: "#3b82f6",     // 3m - Blue
-    2.5: "#8b5cf6",   // 2.5m - Purple
-    2: "#22c55e",     // 2m - Green
-    1.75: "#14b8a6",  // 1.75m - Teal
-    1.5: "#eab308",   // 1.5m - Yellow
-    1.25: "#f59e0b",  // 1.25m - Amber
-    1: "#f97316",     // 1m - Orange
-    0.75: "#f43f5e",  // 0.75m - Rose
-    0.5: "#ef4444"    // 0.5m - Red
+    3: "#a1a1aa",     // 3m - Silver
+    2.5: "#a1a1aa",   // 2.5m - Silver
+    2: "#a1a1aa",     // 2m - Silver
+    1.75: "#a1a1aa",  // 1.75m - Silver
+    1.5: "#a1a1aa",   // 1.5m - Silver
+    1.25: "#a1a1aa",  // 1.25m - Silver
+    1: "#a1a1aa",     // 1m - Silver
+    0.75: "#a1a1aa",  // 0.75m - Silver
+    0.5: "#a1a1aa"    // 0.5m - Silver
   },
   INFRASTRUCTURE: {
     PIPE: "#94a3b8"

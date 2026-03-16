@@ -795,11 +795,11 @@ const calculateSingleDeck = (
             if (!isHalf) {
               // Standard Row: Horizontal is "horizontal" to rostrum
               colorType = isFirstColumn ? 'green' : 'blue';
-              colorHex = isFirstColumn ? '#22c55e' : '#3b82f6';
+              colorHex = isFirstColumn ? '#3b82f6' : '#111111'; // green -> blue, blue -> black
             } else {
               // Half Row: Horizontal is "vertical" to rostrum
               colorType = 'purple';
-              colorHex = '#a855f7';
+              colorHex = '#a855f7'; // purple -> purple
             }
             
             const elevations = getLedgerElevations(f, neighbor);
@@ -848,11 +848,11 @@ const calculateSingleDeck = (
             if (!isHalf) {
               // Standard Row: Vertical is "vertical" to rostrum
               colorType = 'purple';
-              colorHex = '#a855f7';
+              colorHex = '#a855f7'; // purple -> purple
             } else {
               // Half Row: Vertical is "horizontal" to rostrum
               colorType = isFirstColumn ? 'green' : 'blue';
-              colorHex = isFirstColumn ? '#22c55e' : '#3b82f6';
+              colorHex = isFirstColumn ? '#3b82f6' : '#111111'; // green -> blue, blue -> black
             }
             
             const elevations = getLedgerElevations(f, neighbor);
@@ -889,7 +889,7 @@ const calculateSingleDeck = (
     return isTop ? f.groundHeight + SOLE_BOARD_THICKNESS + f.assembly.totalHeight - 0.1 : f.groundHeight + 0.2;
   };
 
-  const addBracesForFace = (faceId: string, x1: number, y1: number, x2: number, y2: number, startTop: boolean, endTop: boolean, color: string = "#ffe600") => {
+  const addBracesForFace = (faceId: string, x1: number, y1: number, x2: number, y2: number, startTop: boolean, endTop: boolean, color: string = "#111111") => {
     const baseZ1 = getElev(x1, y1, false);
     const baseZ2 = getElev(x2, y2, false);
     const topZ1 = getElev(x1, y1, true);
@@ -979,7 +979,7 @@ const calculateSingleDeck = (
         if (endX - startX < 1.1 || endY - startY < 1.1) continue;
 
         const parity = (xi + yi) % 2;
-        const color = "#ffe600"; // Yellow for braces
+        const color = "#111111"; // Black for braces
         
         const frontStartTop = parity === 0;
         const frontEndTop = parity === 1;
@@ -1031,7 +1031,7 @@ const calculateSingleDeck = (
             const endY = minY + (yi + 1) * 1.2;
             
             const parity = (xi + yi) % 2;
-            const color = "#ffe600";
+            const color = "#111111"; // Black for braces
             
             addBracesForFace(`LP_${lp.id}_F_${xi}_${yi}`, startX, startY, endX, startY, parity === 0, parity === 1, color);
             addBracesForFace(`LP_${lp.id}_B_${xi}_${yi}`, startX, endY, endX, endY, parity === 1, parity === 0, color);
@@ -1052,7 +1052,7 @@ const calculateSingleDeck = (
       const startY = Math.min(r.topLeft.y, r.bottomRight.y);
       const endY = Math.max(r.topLeft.y, r.bottomRight.y);
       
-      const color = "#ffe600";
+      const color = "#111111";
       const parity = i % 2;
       
       if (avgElev >= 0.75) {
